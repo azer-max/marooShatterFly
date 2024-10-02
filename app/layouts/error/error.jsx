@@ -1,5 +1,5 @@
-import notFoundPoster from '~/assets/notfound.jpg';
-import notFoundVideo from '~/assets/notfound.mp4';
+import notFoundPoster from '~/assets/flatline.png';
+import notFoundVideo from '~/assets/flatline.mp4';
 import { Button } from '~/components/button';
 import { DecoderText } from '~/components/decoder-text';
 import { Heading } from '~/components/heading';

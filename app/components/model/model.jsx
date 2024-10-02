@@ -41,7 +41,6 @@ import {
 import { ModelAnimationType } from './device-models';
 import { throttle } from '~/utils/throttle';
 import styles from './model.module.css';
-import phone_hilder from '~/assets/volkihar-slide-placeholder.jpg'
 const MeshType = {
   Frame: 'Frame',
   Logo: 'Logo',

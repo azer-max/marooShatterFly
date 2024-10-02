@@ -5,7 +5,7 @@ import { Transition } from '~/components/transition';
 import { Section } from '~/components/section';
 import { useTheme } from '~/components/theme-provider';
 import { useHydrated } from '~/hooks/useHydrated';
-import styles from './clients.module.css'; // Make sure styles are correctly imported
+import styles from './Clients.module.css'; // Make sure styles are correctly imported
 
 const Clients = ({ id, sectionRef, ...rest }) => {
   const { theme } = useTheme();
