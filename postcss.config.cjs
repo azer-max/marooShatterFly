@@ -1,5 +1,8 @@
 module.exports = {
-  optimization: {
-    sideEffects: false,
+  plugins: {
+    '@csstools/postcss-global-data': {
+      files: ['app/global.module.css'],
+    },
+    'postcss-custom-media': {},
   },
 };
