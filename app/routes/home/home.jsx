@@ -97,6 +97,7 @@ export const Home = () => {
       <Clients
        id="our-clients"
        sectionRef={ourclient}
+       visible={visibleSections.includes(projectOne.ourclient)}
       />
       <ProjectSummary
         id="project-1"
