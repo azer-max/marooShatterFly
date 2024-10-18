@@ -19,7 +19,7 @@
     color: var(--buttonTextColor);
     position: relative;
     isolation: isolate;
-
+    text-align: center;
     &:active {
       transition-duration: calc(var(--durationXS) / 2);
     }

@@ -2,10 +2,11 @@
   "name": "Shutter Fly",
   "role": "video",
   "disciplines": ["Editor", "Creator", "production", "Graphics"],
-  "url": "https://hamishw.com",
-  "twitter": "@hamishMW",
-  "figma": "@Hamish",
-  "github": "HamishMW",
-  "repo": "https://github.com/HamishMW/portfolio",
-  "ascii": "__  __  __\n\u005C \u005C \u005C \u005C \u005C\u2215\n \u005C \u005C\u2215\u005C \u005C\n  \u005C\u2215  \u005C\u2215\n"
+  "url": "https://ShutterFly.com",
+  "twitter": "@ShutterFly",
+  "figma": "@ShutterFly",
+  "github": "ShutterFly",
+  "repo": "https://amara-tech.shop",
+ "ascii": " █████  ███    ███  █████  ██████   █████                ████████ ███████  ██████ ██   ██\n██   ██ ████  ████ ██   ██ ██   ██ ██   ██                  ██    ██      ██      ██   ██\n███████ ██ ████ ██ ███████ ██████  ███████     █████        ██    █████   ██      ███████\n██   ██ ██  ██  ██ ██   ██ ██   ██ ██   ██                  ██    ██      ██      ██   ██\n██   ██ ██      ██ ██   ██ ██   ██ ██   ██                  ██    ███████  ██████ ██   ██\n"
+
 }

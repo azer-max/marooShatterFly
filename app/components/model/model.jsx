@@ -604,7 +604,7 @@ const Device = ({
           
             return null; // Render nothing for this component as it manages the loading of the model
           };
-          setHasAnimated=(true);
+          // setHasAnimated=(true);
           
         };
       }
@@ -655,15 +655,15 @@ const Device = ({
 
           await applyScreenVideo(video, placeholderScreen.current);
 
-          loadFullResVideo = async () => {
-            await applyScreenVideo(video, node);
-            animate(1, 0, {
-              onUpdate: (value) => {
-                placeholderScreen.current.material.opacity = value;
-                renderFrame();
-              },
-            });
-          };
+          // loadFullResVideo = async () => {
+          //   await applyScreenVideo(video, node);
+          //   animate(1, 0, {
+          //     onUpdate: (value) => {
+          //       placeholderScreen.current.material.opacity = value;
+          //       renderFrame();
+          //     },
+          //   });
+          // };
         }
       });
     };

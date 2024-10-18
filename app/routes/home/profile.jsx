@@ -23,11 +23,6 @@ const ProfileText = ({ visible, titleId }) => (
     <Text className={styles.description} data-visible={visible} size="l" as="p">
     Shutterfly is a premier media production company specializing in photography and videography for corporate events. With a rich history in freelance services, we bring extensive expertise to the corporate sector. Our mission is to deliver high-quality visual content that enhances your brand’s story through compelling storytelling.
     </Text>
-    {/* <Text className={styles.description} data-visible={visible} size="l" as="p">
-      In my spare time I like to practice Brazilian Jiu Jitsu, play video games, and{' '}
-      <Link href="/projects/volkihar-knight">make mods</Link>. I’m always down for hearing
-      about new projects, so feel free to drop me a line.
-    </Text> */}
   </Fragment>
 );
 
@@ -73,8 +68,8 @@ export const Profile = ({ id, visible, sectionRef }) => {
               </Button>
             </div>
             <div className={styles.coulmn}>
-            <CardComponent/>
-            
+            <
+            CardComponent/>
             </div>
           </div>
         )}

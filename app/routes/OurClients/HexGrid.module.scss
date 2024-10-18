@@ -1,0 +1,277 @@
+// Hexagon grid mixin
+@function strip-units($number) {
+  @return $number / ($number * 0 + 1);
+}
+
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+}
+
+@mixin hex-grid($columns, $gutter: 0, $weight: odd) {
+  float: left;
+
+  // Multicolumn layout
+  @if $columns > 1 {
+    $gutter-count: $columns - 1;
+    $width: percentage((100 - (strip-units($gutter) * $gutter-count)) / $columns / 100);
+    width: $width;
+    margin-right: $gutter;
+
+    $n: ($columns * 2) - 1;
+    $push: ($width + $gutter) / 2;
+
+    $first-short: 1;
+    @if $weight == odd {
+      $first-short: $columns + 1;
+    }
+    &:nth-child(#{$n}n + #{$first-short}) {
+      margin-left: $push;
+    }
+
+    $last-short: $columns - 1;
+    @if $weight == odd {
+      $last-short: $n;
+    }
+    &:nth-child(#{$n}n + #{$last-short}) {
+      margin-right: $push;
+    }
+
+    $last-long: $n;
+    @if $weight == odd {
+      $last-long: $columns;
+    }
+    &:nth-child(#{$n}n + #{$last-long}) {
+      margin-right: 0;
+    }
+
+    $pull: ($width * -0.288675135) + $gutter;
+    $first-even: $columns;
+    @if $weight == odd {
+      $first-even: $columns + 1;
+    }
+    $all-even: join((), (), comma);
+    @for $i from $first-even through $n {
+      $all-even: append($all-even, unquote("&:nth-child(#{$n}n + #{$i})"));
+    }
+    #{$all-even} {
+      margin-top: $pull;
+      margin-bottom: $pull;
+    }
+  } @else if $columns == 1 {
+    $width: percentage(2 / 3) - ($gutter / 2);
+    width: $width;
+
+    $even-push: right;
+    $odd-push: left;
+    @if $weight == odd {
+      $even-push: left;
+      $odd-push: right;
+    }
+    $push: 100% - $width;
+
+    $pull: ($width * -0.288675135) + $gutter;
+    &:nth-child(even) {
+      margin-#{$even-push}: $push;
+      margin-top: $pull;
+      margin-bottom: $pull;
+    }
+
+    &:nth-child(odd) {
+      margin-#{$odd-push}: $push;
+    }
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Hexagon styling
+.hex {
+  background: #3E8C94;
+  position: relative;
+  overflow: hidden;
+  visibility: hidden;
+
+  &:before {
+    content: '';
+    position: absolute;
+    visibility: visible;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    transform: rotate(-30deg) skewX(30deg) scale(1.155, .866);
+    background: inherit;
+  }
+
+  &:after {
+    content: '';
+    display: block;
+    padding-top: 115.4734411%;
+  }
+
+  & > * {
+    visibility: visible;
+  }
+
+  // Responsive Grid
+  @media (max-width: 719px) {
+    @include hex-grid(4, 2%, even);
+    max-width: 30%; // Adjust max-width for smaller screens
+ // Add some padding for touch devices
+  }
+
+
+
+  @media (min-width: 720px) and (max-width: 879px) {
+    @include hex-grid(5, 2%, even);
+    max-width: 45%; // Adjust max-width for smaller laptops
+  }
+
+  @media (min-width: 880px) and (max-width: 1099px) {
+    @include hex-grid(5, 2%, even);
+  }
+
+  @media (min-width: 1100px) {
+    @include hex-grid(6, 2%, even);
+  }
+
+  & > div {
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+  }
+}
+
+.imageContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image {
+  width: auto; /* Adjusts to fit hexagon */
+  height: auto; /* Maintain aspect ratio */
+  max-height: 80%; /* Ensure it does not overflow in smaller hexagons */
+  object-fit: cover; /* Cover the area */
+}
+
+// Fade-in and fade-out animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+// Container styling
+.container {
+  @media (min-width: 720px) {
+    width: 70%;
+    margin: auto;
+  }
+
+  @include clearfix;
+  visibility: visible; // Ensure container is visible
+}
+
+// Global styling
+
+/* Box Sizing */
+:root {
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* Center */
+html, body {
+  height: 100%;
+}
+
+html {
+  display: table;
+  width: 100%;
+}
+
+
+// Fade in down animation
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-190px); // Start slightly above the original position
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); // Move to the original position
+  }
+}
+
+// Shake animation
+@keyframes fail {
+  0% {
+    transform: translateY(-150px); /* Start high */
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(0); /* Hits the ground */
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-30px); /* Bounces up slightly */
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(5px); /* Bounces down a bit */
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0); /* Settles back on the ground */
+    opacity: 1;
+  }
+}
+
+// Add a new class for animated hexagons
+.animatedHex {
+  animation: fail 3s forwards; // Fade in and shake
+  opacity: 0; // Ensure initial opacity is 0
+}
+.fadeIn {
+  opacity: 1; /* Fully visible */
+}
+
+.fadeOut {
+  opacity: 0; /* Fully hidden */
+}
+.scroll-visible {
+  opacity: 1; /* Fully visible */
+  transform: translateY(0); /* Reset transform */
+}
+
+@import url(//fonts.googleapis.com/css?family=Lilita+One);

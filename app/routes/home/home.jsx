@@ -1,5 +1,4 @@
-
-import "./Clients"
+import "./Clients";
 import { Footer } from '~/components/footer';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
@@ -8,12 +7,11 @@ import { ProjectSummary } from './project-summary';
 import { useEffect, useRef, useState } from 'react';
 import config from '~/config.json';
 import styles from './home.module.css';
-// ex video 
 import notFoundPoster from '~/assets/flatline.png';
 import notFoundVideo from '~/assets/flatline.mp4';
 import Clients from './Clients';
-
-// Prefetch draco decoader wasm
+import Service from './services';
+import videos from '~/assets/video project/video.json';
 export const links = () => {
   return [
     {
@@ -35,23 +33,38 @@ export const links = () => {
 
 export const meta = () => {
   return baseMeta({
-    title: 'Designer + Developer',
-    description: `Design portfolio of ${config.name} — a product designer working on web & mobile apps with a focus on motion, experience design, and accessibility.`,
-  });
+    title: 'Photography & Videography',
+    description: `Explore the professional photography and videography services offered by ${config.name}. Specializing in capturing memorable moments with a focus on creativity, high-quality visuals, and storytelling.`,
+  });  
 };
 
 export const Home = () => {
   const [visibleSections, setVisibleSections] = useState([]);
   const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
+  // const [videos, setVideos] = useState([]); // State for videos
   const intro = useRef();
-  const projectOne = useRef();
-  const projectTwo = useRef();
-  const projectThree = useRef();
+  const projectRefs = [useRef(), useRef(), useRef()]; // Array of refs for projects
   const details = useRef();
-  const ourclient= useRef();
+  const ourclient = useRef();
+  const services = useRef();
+
+  // useEffect(() => {
+  //   // Fetch video data from video.json
+  //   const fetchData = async () => {
+  //     try {
+  //       const response = await fetch('app/'); // Update the path accordingly
+  //       const data = await response.json();
+  //       setVideos(data); // Set the fetched data to state
+  //     } catch (error) {
+  //       console.error("Error fetching video data:", error);
+  //     }
+  //   };
+
+  //   fetchData();
+  // }, []);
 
   useEffect(() => {
-    const sections = [intro, projectOne, projectTwo, projectThree, details];
+    const sections = [intro, ourclient, services, ...projectRefs, details];
 
     const sectionObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -94,67 +107,38 @@ export const Home = () => {
         scrollIndicatorHidden={scrollIndicatorHidden}
       />
 
-      <Clients
-       id="our-clients"
-       sectionRef={ourclient}
-       visible={visibleSections.includes(projectOne.ourclient)}
+      <Service
+        sectionRef={services}
+        visible={visibleSections.includes(services.current)}
+        id="services"
       />
-      <ProjectSummary
-        id="project-1"
-        sectionRef={projectOne}
-        visible={visibleSections.includes(projectOne.current)}
-        index={1}
-        title="Designing the future of education"
-        description="Designing a platform to help educators build better online courseware"
-        buttonText="View project"
-        buttonLink="/projects/smart-sparrow"
-        model={{
-          type: 'laptop',
-          alt: 'Smart Sparrow lesson builder',
-          video: notFoundVideo ,
-        }}
-      />
-      <ProjectSummary
-        id="project-2"
-        alternate
-        sectionRef={projectTwo}
-        visible={visibleSections.includes(projectTwo.current)}
-        index={2}
-        title="Video game progress tracking"
-        description="Design and development for a video game tracking app built in React Native"
-        buttonText="View website"
-        buttonLink="https://gamestack.hamishw.com"
-        model={{
-          type: 'phone',
-          alt: 'App login screen',
-          video: notFoundVideo ,
-         
-        }}
-      />
-      <ProjectSummary
-        id="project-3"
-        sectionRef={projectThree}
-        visible={visibleSections.includes(projectThree.current)}
-        index={3}
-        title="Biomedical image collaboration"
-        description="Increasing the amount of collaboration in Slice, an app for biomedical imaging"
-        buttonText="View project"
-        buttonLink="/projects/slice"
-        model={{
-          type: 'laptop',
-          alt: 'Annotating a biomedical image in the Slice app',
-          video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" ,
-          // textures: [{
-          //   // { type: 'image',
-          //     srcSet: `${sliceTexture} 800w, ${sliceTextureLarge} 1920w`,
-          //     placeholder: sliceTexturePlaceholder,
 
-          //   type: 'video',
-          //     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-          //   },
-          // ],
-        }}
+      <Clients
+        id="our-clients"
+        sectionRef={ourclient}
+        visible={visibleSections.includes(ourclient.current)}
       />
+
+      {videos.slice(0, 3).map((video, index) => (
+        <ProjectSummary
+          key={index}
+          id={`project-${index + 1}`}
+          sectionRef={projectRefs[index]}
+          visible={visibleSections.includes(projectRefs[index].current)}
+          alternate={video.type === 'phone'}
+          index={index + 1}
+          title={video.title} // Assuming your video.json has a title field
+          description={video.description} // Assuming your video.json has a description field
+          buttonText=""// Assuming your video.json has a buttonText field
+          buttonLink="" // Assuming your video.json has a buttonLink field
+          model={{
+            type: video.type, // Assuming your video.json has a type field
+            alt: video.alt, // Assuming your video.json has an alt field
+            video: video.video , // Assuming your video.json has a video field, fallback to notFoundVideo
+          }}
+        />
+      ))}
+
       <Profile
         sectionRef={details}
         visible={visibleSections.includes(details.current)}

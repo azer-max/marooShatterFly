@@ -8,38 +8,42 @@ import { useHydrated } from '~/hooks/useHydrated';
 import styles from './Clients.module.css';
 import imagePaths from '~/assets/logos/logos.json'; // Import the JSON file containing the image paths
 import { Divider } from '~/components/divider';
-import { Heading } from '~/components/heading';
+import { Button } from '~/components/button';
+import {CounterSection} from "~/components/counter";
+
 const Clients = ({ visible,id, sectionRef, ...rest }) => {
+  const [focused, setFocused] = useState(false);
   const { theme } = useTheme();
-  const isHydrated = useHydrated();
-  const [isMounted, setIsMounted] = useState(false);
   const splideRef = useRef(null);
+  const titleId = `${id}-title`;
 
   useEffect(() => {
-    setIsMounted(true);
 
-    if (isMounted && isHydrated && splideRef.current) {
+    if (visible && splideRef.current) {
       const splide = new Splide(splideRef.current, {
         type: 'loop',
-        perPage: 7, // Default for larger screens
+        perPage: 10, // Default for larger screens
         arrows: true,
         focus: 'center',
-        gap: '1em',
+        gap: '1rem',
         autoplay: true,
-        interval: 3000,
-        pauseOnHover: false,
-        
+        interval: 1000,
+        pauseOnHover: true,
+        autoWidth : true,
         pagination:false,
+        classes: {
+          prev  : 'splide__arrow--prev ${styles.splide__arrow--prev}',
+          next  : 'splide__arrow--next ${styles.splide__arrow--next}',
+          },  
         breakpoints: {
 
           640: {
-            perPage: 3, // Show 2 images on small screens (phones)
-            gap: '0.5px', // Reduce gap on small screens
-           Width:"40px"
+            perPage: 4, // Show 2 images on small screens (phones)
+            gap: '4.5px', // Reduce gap on small screens
           },
           1000: {
-            perPage: 5, // Show 3 images on tablets
-            gap: '0.75em', // Adjust gap on tablets
+            perPage: 6, // Show 3 images on tablets
+            gap: '1.5rem', // Adjust gap on tablets
           },
 
         },
@@ -49,24 +53,26 @@ const Clients = ({ visible,id, sectionRef, ...rest }) => {
         splide.destroy();
       };
     }
-  }, [isMounted, isHydrated]);
+  }, [visible]);
 
   return (
     <Section
       className={styles.clientsSection}
       as="section"
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       ref={sectionRef}
+      aria-labelledby={titleId}
       id={id}
       {...rest}
-      aria-labelledby="clients-heading"
       tabIndex={-1}
     >
      
       
-      <Transition in key={visible||theme} timeout={3000}>
+      <Transition in key={visible || focused} timeout={3000}>
         {({ status,visible }) => (
           <div className={styles.container} data-status={status}>
-            {isHydrated && isMounted && (
+            {
 
               
               <>
@@ -81,11 +87,14 @@ const Clients = ({ visible,id, sectionRef, ...rest }) => {
                   OUR Clients
                 </div>
               </div>
+              <CounterSection />
                 <section
                   ref={splideRef}
                   className={`splide ${styles.splide}`}
                   aria-label="Clients Slider"
+                  data-visible={visible}
                 >
+                  
                   <div className="splide__track">
                     <ul className="splide__list">
                       {imagePaths.files.map((file, index) => (
@@ -102,8 +111,15 @@ const Clients = ({ visible,id, sectionRef, ...rest }) => {
                     </ul>
                   </div>
                 </section>
+                <br/>
+                <Button iconHoverShift href="/OurClients" iconEnd="arrow-right">
+            View More
+          </Button>
+
+
+
               </>
-            )}
+            }
           </div>
         )}
       </Transition>

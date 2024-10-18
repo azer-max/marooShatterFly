@@ -5,7 +5,8 @@
   height: 100vh;
   flex-direction: column;
   gap: 1em;
-  font-family: 'Montserrat';
+
+  height: auto ;
 }
 
 .content {
@@ -43,6 +44,7 @@
   transition-timing-function: var(--bezierFastoutSlowin);
   transition-duration: var(--durationM);
   transition-delay: 1.3s;
+  text-align: left;
 
   @media (--mediaUseMotion) {
     transition-property: opacity, transform;
@@ -58,6 +60,7 @@
 .splide {
   max-width: 70vw;
   width: 100%;
+  visibility:visible;
 }
 
 .splide__list {
@@ -73,10 +76,16 @@
   justify-content: center;
 }
 
+.splide__arrow--prev{
+  left:-3rem;
+}
+.splide__arrow--next{
+  right:-3rem;
+}
 .splide__slide__container {
   
-  height: 120px;
-  width: 120px;
+  height:auto;
+  width: auto;
   aspect-ratio: 16/9;
   background-color: #f0f0f0;
   border-radius: 0.4em;
@@ -100,46 +109,21 @@ ul:has(.splide__slide__container:hover) .splide__slide__container:not(:hover) {
 
 /* Clients.module.css */
 
-/* General styles for the slider container */
-.clientsSection {
-  padding: 2em;
-  margin: auto;
-}
 
 /* Reduce padding and margins for smaller screens */
 @media (max-width: 640px) {
-  .clientsSection {
-    padding: 1px;
-    margin: auto;
-  }
-  .splide__pagination li {
-    display: none; /* Hide pagination dots on mobile */
-  }
-  .splide__slide__container {
-    height: 85px;
-    width:60px;
-    aspect-ratio: 5/9;
-    background-color: #f0f0f0;
-    border-radius: 0.4em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 250ms ease-in-out, height 300ms var(--ease-bounce-1);
-  }
+
+
 
   /* Adjust image sizes on small screens */
   .logoImage {
-    width: 50px; /* Smaller width for logos */
-    height: auto;
+    width: 70px; /* Smaller width for logos */
   }
 }
 
 /* Styles for tablets */
 @media (min-width: 641px) and (max-width: 1024px) {
-  .clientsSection {
-    padding: 1.5em;
-  }
+
 
   /* Adjust image sizes on tablets */
   .logoImage {
@@ -149,12 +133,10 @@ ul:has(.splide__slide__container:hover) .splide__slide__container:not(:hover) {
 
 /* Styles for larger screens */
 @media (min-width: 1025px) {
-  .clientsSection {
-    padding: 2em;
-  }
+
 
   /* Adjust image sizes on larger screens */
   .logoImage {
-    width: 120px;
+    width: 150px;
   }
 }

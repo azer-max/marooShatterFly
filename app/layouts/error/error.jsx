@@ -1,5 +1,5 @@
-import notFoundPoster from '~/assets/flatline.png';
-import notFoundVideo from '~/assets/flatline.mp4';
+// import notFoundPoster from '~/assets/flatline.png';
+import notFound from '~/assets/eror404.png';
 import { Button } from '~/components/button';
 import { DecoderText } from '~/components/decoder-text';
 import { Heading } from '~/components/heading';
@@ -59,8 +59,8 @@ export function Error() {
                 noPauseButton
                 delay={600}
                 className={styles.video}
-                src={notFoundVideo}
-                placeholder={notFoundPoster}
+                src={notFound}
+                placeholder={notFound}
               />
 
             </div>

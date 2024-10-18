@@ -1,0 +1,71 @@
+
+.CountsSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  gap: 1em;
+  font-family: 'Montserrat';
+
+}
+
+.col_fourth {
+  width: 23.5%;
+}
+
+.counter {
+  /* background-color: #ffffff; */
+  padding: 20px 0;
+  border-radius: 5px;
+}
+
+.countTitle {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 10px 0 0;
+  text-align: center;
+  color: #3E8C94;
+}
+
+.countText {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+.fa2x {
+  margin: 0 auto;
+  float: none;
+  display: table;
+  color: #4ad1e5;
+}
+
+.wrapper {
+  /* width: 980px; */
+  margin: 30px auto;
+  position: relative;
+  display: flex;
+  justify-content: space-evenly;
+}
+@media (max-width: 768px) {
+  .wrapper {
+    margin: 30px auto;
+    flex-direction:column;
+  }
+  .colFourth {
+    margin: 20px;
+  }
+  
+  
+}
+.colFourth {
+  display: inline-block;
+  margin-right: 2%;
+  margin-bottom: 20px;
+}
+
+.end {
+  margin-right: 0 !important;
+}

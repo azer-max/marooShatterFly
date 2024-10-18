@@ -1,79 +1,184 @@
-import React, { useEffect, useState, useRef } from 'react';
-import Splide from '@splidejs/splide';
-import '@splidejs/splide/dist/css/splide.min.css';
-import { Transition } from '~/components/transition';
-import { Section } from '~/components/section';
-import { useTheme } from '~/components/theme-provider';
-import { useHydrated } from '~/hooks/useHydrated';
-import styles from './clients.module.css';
+@layer components {
+  .footer {
+    --lineHeightBody: 1.1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    width: 100vw;
+    padding: var(--space3XL) var(--spaceL);
+    z-index: var(--zIndex2);
+    position: relative;
+    color: var(--textLight);
+    background-color: #151414;
+  }
 
-const Clients = ({ id, sectionRef, ...rest }) => {
-  const { theme } = useTheme();
-  const isHydrated = useHydrated();
-  const [isMounted, setIsMounted] = useState(false);
-  const splideRef = useRef(null);
+  .footerSection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
 
-  useEffect(() => {
-    setIsMounted(true);
+  .container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+    padding: var(--spaceXL);
+  }
 
-    // Check if the element is mounted and hydrated
-    if (isMounted && isHydrated && splideRef.current) {
-      console.log("Mounted and Hydrated:", isMounted, isHydrated);
+  .footerCta {
+    border-bottom: 1px solid #373636;
+    padding: var(--spaceL) 0;
+  }
 
-      const splide = new Splide(splideRef.current, {
-        type: 'loop',
-        perPage: 4,
-        arrows: true,
-        pagination: true,
-        focus: 'center',
-        gap: '1em',
-        autoplay: true, // Enable autoplay
-        interval: 3000, // Time between slide transitions (in milliseconds)
-        pauseOnHover: false,
-      }).mount();
+  .singleCta {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--spaceM);
+  }
 
-      return () => {
-        splide.destroy(); // Cleanup on unmount
-      };
-    }
-  }, [isMounted, isHydrated]);
+  .icon {
+    color: #ff5e14;
+    font-size: 30px;
+    margin-right: var(--spaceM);
+  }
 
-  return (
-    <Section
-      className={styles.clientsSection}
-      as="section"
-      ref={sectionRef}
-      id={id}
-      {...rest}
-      aria-labelledby="clients-heading"
-      tabIndex={-1}
-    >
-      <Transition in key={theme} timeout={3000}>
-        {({ status }) => (
-          <div className={styles.container} data-status={status}>
-            {isHydrated && isMounted && (
-              <>
-                <h2 id="clients-heading" className={styles.heading}>Our Clients</h2>
-                <section ref={splideRef} className={`splide ${styles.splide}`} aria-label="Clients Slider">
-                  <div className="splide__track">
-                    <ul className="splide__list">
-                      {Array.from({ length: 8 }, (_, index) => (
-                        <li key={index} className="splide__slide">
-                          <div className="splide__slide__container">
-                            <h3>Client {index + 1}</h3>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </section>
-              </>
-            )}
-          </div>
-        )}
-      </Transition>
-    </Section>
-  );
-};
+  .ctaText {
+    display: flex;
+    flex-direction: column;
+  }
 
-export default Clients;
+  .ctaTitle {
+    color: var(--textLight);
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .ctaSubtitle {
+    color: #757575;
+    font-size: 15px;
+  }
+
+  .footerContent {
+    padding: var(--spaceXL) 0;
+  }
+
+  .footerWidget {
+    width: 100%;
+    margin-bottom: var(--spaceXL);
+  }
+
+  .footerLogo img {
+    max-width: 200px;
+  }
+
+  .footerText {
+    color: var(--textSecondary);
+    line-height: 1.6;
+    margin-bottom: var(--spaceM);
+  }
+
+  .footerSocialIcon a {
+    color: var(--textLight);
+    margin-right: var(--spaceM);
+    font-size: 16px;
+  }
+
+  .footerWidgetHeading {
+    color: var(--textLight);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: var(--spaceM);
+    position: relative;
+  }
+
+  .footerWidgetHeading::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -15px;
+    height: 2px;
+    width: 50px;
+    background: #ff5e14;
+  }
+
+  .subscribeForm input {
+    padding: var(--spaceM);
+    background-color: #2E2E2E;
+    border: none;
+    color: var(--textLight);
+    width: calc(100% - 60px);
+  }
+
+  .subscribeButton {
+    background: #ff5e14;
+    border: none;
+    padding: var(--spaceM);
+  }
+
+  .copyrightArea {
+    background: #202020;
+    padding: var(--spaceM);
+    text-align: center;
+  }
+
+  .copyrightText {
+    margin: 0;
+    color: #878787;
+    font-size: 14px;
+  }
+
+  .footerMenu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .footerMenuItem {
+    margin: 0 var(--spaceM);
+  }
+
+  .footerMenuLink {
+    color: #878787;
+    font-size: 14px;
+  }
+
+  .footerMenuLink:hover {
+    color: #ff5e14;
+  }
+
+  .colXl4{
+    /* Your col-xl-4 styles */
+    flex: 0 0 33.3333%; /* Example grid layout */
+    max-width: 33.3333%;
+  }
+  
+  .colMd4{
+    /* Your col-md-4 styles */
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+  }
+  
+  .mb30 {
+    /* Margin bottom of 30px */
+    margin-bottom: 30px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+  }
+  .pt5 {
+    padding-top: 3rem; /* You can adjust this value based on your design */
+  }
+  
+  .pb5 {
+    padding-bottom: 3rem; /* You can adjust this value as needed */
+  }
+    
+}
