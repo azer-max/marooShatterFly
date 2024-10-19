@@ -4,7 +4,7 @@ import { classes } from '~/utils/style';
 import config from '~/config.json';
 import styles from './footer.module.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
-import icon from "~/assets/shutter.jpg"
+import icon from "assets/shutter.jpg"
 import {socialLinks} from "~/layouts/navbar/nav-data"
 
 export const Footer = ({ className }) => (

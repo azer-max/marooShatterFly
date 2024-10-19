@@ -1,5 +1,5 @@
-// import notFoundPoster from '~/assets/flatline.png';
-import notFound from '~/assets/eror404.png';
+// import notFoundPoster from 'assets/flatline.png';
+import notFound from 'assets/eror404.png';
 import { Button } from '~/components/button';
 import { DecoderText } from '~/components/decoder-text';
 import { Heading } from '~/components/heading';

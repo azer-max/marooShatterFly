@@ -6,7 +6,7 @@ import { Section } from '~/components/section';
 import { useTheme } from '~/components/theme-provider';
 import { useHydrated } from '~/hooks/useHydrated';
 import styles from './Clients.module.css';
-import imagePaths from '~/assets/logos/logos.json'; // Import the JSON file containing the image paths
+import imagePaths from 'assets/logos/logos.json'; // Import the JSON file containing the image paths
 import { Divider } from '~/components/divider';
 import { Button } from '~/components/button';
 import {CounterSection} from "~/components/counter";
@@ -101,7 +101,7 @@ const Clients = ({ visible,id, sectionRef, ...rest }) => {
                         <li key={index} className="splide__slide">
                           <div className={styles.splide__slide__container}>
                             <img
-                              src={`app/assets/logos${file.path}`} // Updated path resolution
+                              src={`/assets/logos${file.path}`} // Updated path resolution
                               alt={`Client logo ${index + 1}`}
                               className={styles.logoImage}
                             />

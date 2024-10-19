@@ -5,15 +5,15 @@ import { Section } from '~/components/section';
 import { useTheme } from '~/components/theme-provider';
 import { Heading } from '~/components/heading';
 import { Divider } from '~/components/divider';
-import gif1 from "~/assets/gfif/01.gif"
-import gif2 from "~/assets/gfif/02.gif"
-import gif3 from "~/assets/gfif/03.gif"
-import gif4 from "~/assets/gfif/04.gif"
-import gif5 from "~/assets/gfif/05.gif"
-import gif6 from "~/assets/gfif/06.gif"
-import gif7 from "~/assets/gfif/07.gif"
-import gif8 from "~/assets/gfif/08.gif"
-import gif9 from "~/assets/gfif/09.gif"
+import gif1 from "assets/gfif/01.gif"
+import gif2 from "assets/gfif/02.gif"
+import gif3 from "assets/gfif/03.gif"
+import gif4 from "assets/gfif/04.gif"
+import gif5 from "assets/gfif/05.gif"
+import gif6 from "assets/gfif/06.gif"
+import gif7 from "assets/gfif/07.gif"
+import gif8 from "assets/gfif/08.gif"
+import gif9 from "assets/gfif/09.gif"
 
 const Service = ({ visible, id, sectionRef }) => {
   const [focused, setFocused] = useState(false);

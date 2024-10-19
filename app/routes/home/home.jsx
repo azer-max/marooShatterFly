@@ -7,11 +7,11 @@ import { ProjectSummary } from './project-summary';
 import { useEffect, useRef, useState } from 'react';
 import config from '~/config.json';
 import styles from './home.module.css';
-import notFoundPoster from '~/assets/flatline.png';
-import notFoundVideo from '~/assets/flatline.mp4';
+import notFoundPoster from 'assets/flatline.png';
+import notFoundVideo from 'assets/flatline.mp4';
 import Clients from './Clients';
 import Service from './services';
-import videos from '~/assets/video project/video.json';
+import videos from 'assets/video project/video.json';
 export const links = () => {
   return [
     {

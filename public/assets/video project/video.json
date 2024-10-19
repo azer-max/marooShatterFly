@@ -4,21 +4,21 @@
       "description": "description",
       "type": "laptop",
       "alt": "Smart Sparrow lesson builder",
-      "video": "app/assets/video project/01.mp4"
+      "video": "assets/video project/01.mp4"
     },
     {
       "title": "Art and Talent zone ",
       "description": "description.",
       "type": "phone",
       "alt": "App login screen",
-      "video": "app/assets/video project/02.mp4"
+      "video": "assets/video project/02.mp4"
     },
     {
       "title": "Teb Squared Event",
       "description": "description",
       "type": "phone",
       "alt": "Annotating a biomedical image in the Slice app",
-      "video": "app/assets/video project/03.mp4"
+      "video": "/assets/video project/03.mp4"
     },
     {
       "title": "Sustainable Urban Development",

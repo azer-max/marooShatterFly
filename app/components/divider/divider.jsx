@@ -35,11 +35,11 @@ export const Divider = ({
   </div>
 );
 
-Divider.defaultProps = {
-  lineWidth: '100%',
-  lineHeight: '2px',
-  notchWidth: '90px',
-  notchHeight: '10px',
-  collapsed: false,
-  collapseDelay: 0,
-};
+// Divider.defaultProps = {
+//   lineWidth: '100%',
+//   lineHeight: '2px',
+//   notchWidth: '90px',
+//   notchHeight: '10px',
+//   collapsed: false,
+//   collapseDelay: 0,
+// };
