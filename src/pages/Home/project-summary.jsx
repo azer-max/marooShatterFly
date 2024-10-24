@@ -1,4 +1,4 @@
-import { Button } from 'components/Button';
+// import { Button } from 'components/Button';
 import {Divider} from 'components/Divider';
 import Heading from 'components/Heading';
 import { deviceModels } from 'components/Model/device-models';
@@ -41,7 +41,7 @@ export const ProjectSummary = ({
   const svgOpacity = theme === 'light' ? 0.7 : 1;
   const indexText = index < 10 ? `0${index}` : index;
   const phoneSizes = `(max-width: ${media.tablet}px) 30vw, 20vw`;
-  const laptopSizes = `(max-width: ${media.tablet}px) 80vw, 40vw`;
+  // const laptopSizes = `(max-width: ${media.tablet}px) 80vw, 40vw`;
 
   const handleModelLoad = () => {
     setModelLoaded(true);

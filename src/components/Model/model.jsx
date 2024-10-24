@@ -1,7 +1,7 @@
 import { animate, useReducedMotion, useSpring } from 'framer-motion';
 import { useInViewport } from 'hooks';
 import {
-  createRef,
+
   startTransition,
   useCallback,
   useEffect,

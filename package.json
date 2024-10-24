@@ -35,8 +35,8 @@
     "classnames": "^2.2.6",
     "framer-motion": "^11.11.9",
     "popmotion": "^8.7.5",
-    "react": "18",
-    "react-dom": "18",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
     "react-helmet": "^6.1.0",
     "react-router-dom": "5.2.0",
     "react-transition-group": "^4.4.5",
@@ -46,6 +46,7 @@
   },
   "scripts": {
     "dev": "react-scripts start",
+    "start": "react-scripts start",
     "build": "CI=false react-scripts build",
     "build:storybook": "build-storybook -o build-storybook",
     "postbuild": "react-snap",

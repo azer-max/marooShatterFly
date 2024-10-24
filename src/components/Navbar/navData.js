@@ -4,7 +4,7 @@ export const navLinks = [
   {
     label: 'Projects',
     pathname: '/',
-    hash: '/#project-1',
+    hash: '#project-1',
   },
   {
     label: 'Services',

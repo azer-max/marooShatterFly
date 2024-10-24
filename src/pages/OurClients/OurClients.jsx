@@ -1,11 +1,11 @@
-import { useRef } from 'react';
+// import { useRef } from 'react';
 import  Footer  from 'components/Footer';
 import HexagonGallery from './HexGrid';
-import styles from './OurClients.module.css'; // Ensure proper import and naming
+// import styles from './OurClients.module.css'; // Ensure proper import and naming
 import  Heading  from 'components/Heading';
 import { Helmet } from 'react-helmet';
 export const OurClients = () => {
-  const clientRef = useRef(); // Correct ref name
+  // const clientRef = useRef(); // Correct ref name
 
   return (
     <> 

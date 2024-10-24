@@ -1,11 +1,11 @@
 import './index.css';
-import { useRef, useState, memo } from 'react';
+import {  useState } from 'react';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import icon from "assets/shutter.jpg";
 import { blurOnMouseUp } from 'utils/focus';
 import { navLinks, socialLinks  } from "components/Navbar/navData";
-import { NavLink, Link as RouterLink } from 'react-router-dom';
-import { useWindowSize, useAppContext } from 'hooks';
+import { NavLink, Link  } from 'react-router-dom';
+import { useAppContext } from 'hooks';
 const Footer = () => {
   const { menuOpen, dispatch } = useAppContext();
 

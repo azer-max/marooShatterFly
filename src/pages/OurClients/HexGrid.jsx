@@ -16,7 +16,7 @@ const Hexagon = ({ imageSrc, animationDelay, isVisible }) => {
 };
 
 const HexagonGallery = () => {
-  const [isVisible, setIsVisible] = useState(true); // State to manage visibility for the container
+  const [isVisible] = useState(true); // State to manage visibility for the container
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {

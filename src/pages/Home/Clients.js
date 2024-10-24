@@ -3,7 +3,7 @@ import Splide from '@splidejs/splide';
 import '@splidejs/splide/dist/css/splide.min.css'; // Import Splide's CSS
 import { Transition } from 'react-transition-group';
 import Section from 'components/Section';
-import { useTheme } from 'components/ThemeProvider';
+// import { useTheme } from 'components/ThemeProvider';
 import styles from './Clients.module.css';
 import imagePaths from 'assets/logos/logos.json'; // Import the JSON file containing the image paths
 import {Divider} from 'components/Divider';
@@ -12,7 +12,7 @@ import { CounterSection } from "components/counter";
 import { reflow } from 'utils/transition';
 const Clients = ({ visible, id, sectionRef, ...rest }) => {
   const [focused, setFocused] = useState(false);
-  const { theme } = useTheme();
+  // const { theme } = useTheme();
   const splideRef = useRef(null);
   const titleId = `${id}-title`;
 
