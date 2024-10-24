@@ -1,0 +1,43 @@
+[
+    {
+      "title": "Vodafone event", 
+      "description": "description",
+      "type": "laptop",
+      "alt": "Smart Sparrow lesson builder",
+      "video": "/01.mp4"
+    },
+    {
+      "title": "Art and Talent zone ",
+      "description": "description.",
+      "type": "phone",
+      "alt": "App login screen",
+      "video": "/02.mp4"
+    },
+    {
+      "title": "Teb Squared Event",
+      "description": "description",
+      "type": "phone",
+      "alt": "Annotating a biomedical image in the Slice app",
+      "video": "/03.mp4"
+    },
+    {
+      "title": "Sustainable Urban Development",
+      "description": "description",
+      "type": "laptop",
+      "alt": "Urban development planning",
+      "video": "app/assets/video project/04.mp4"
+    },    {
+      "title": "Sustainable Urban Development",
+      "description": "description",
+      "type": "laptop",
+      "alt": "Urban development planning",
+      "video": "app/assets/video project/05.mp4"
+    },    {
+      "title": "Sustainable Urban Development",
+      "description": "description",
+      "type": "phone",
+      "alt": "Urban development planning",
+      "video": "app/assets/video project/06.mp4"
+    }
+  ]
+  

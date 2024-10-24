@@ -1,0 +1,142 @@
+.clientsSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  gap: 1em;
+
+  height: auto ;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 50%;
+  grid-column-gap: var(--space2XL);
+  max-width: var(--maxWidthL);
+  width: 100%;
+
+  @media (--mediaTablet) {
+    max-width: 600px;
+    grid-template-columns: 100%;
+  }
+}
+
+.tag {
+  margin-top: 220px;
+  margin-bottom: var(--spaceXL);
+  display: grid;
+  grid-template-columns: var(--space4XL) 1fr;
+  gap:var(--spaceM);
+  align-items: center;
+
+  @media (--mediaTablet) {
+    padding-top: 200px;
+    margin-top: 30px;
+  }
+}
+
+.tagText {
+  font-size: var(--fontSizeBodyS);
+  font-weight: var(--fontWeightMedium);
+  color: var(--primary);
+  opacity: 1;
+  transition-property: opacity;
+  transition-timing-function: var(--bezierFastoutSlowin);
+  transition-duration: var(--durationM);
+  transition-delay: 1.3s;
+
+  @media (--mediaUseMotion) {
+    transition-property: opacity, transform;
+    transform: translate3d(calc(var(--spaceM) * -1));
+  }
+
+  &[data-visible='true'] {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.splide {
+  max-width: 70vw;
+  width: 100%;
+  visibility:visible;
+}
+
+.splide__list {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.splide__slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splide__arrow--prev{
+  left:-3rem;
+}
+.splide__arrow--next{
+  right:-3rem;
+}
+.splide__slide__container {
+  
+  height:auto;
+  width: auto;
+  aspect-ratio: 16/9;
+  background-color: #f0f0f0;
+  border-radius: 0.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 250ms ease-in-out, height 300ms var(--ease-bounce-1);
+}
+
+.logoImage {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Hover Effect: Change background color */
+ul:has(.splide__slide__container:hover) .splide__slide__container:not(:hover) {
+  background-color: hwb(222 11% 85%);
+}
+
+/* Clients.module.css */
+
+
+/* Reduce padding and margins for smaller screens */
+@media (max-width: 640px) {
+
+
+
+  /* Adjust image sizes on small screens */
+  .logoImage {
+    width: 70px; /* Smaller width for logos */
+  }
+}
+
+/* Styles for tablets */
+@media (min-width: 641px) and (max-width: 1024px) {
+
+
+  /* Adjust image sizes on tablets */
+  .logoImage {
+    width: 100px;
+  }
+}
+
+/* Styles for larger screens */
+@media (min-width: 1025px) {
+
+
+  /* Adjust image sizes on larger screens */
+  .logoImage {
+    width: 150px;
+  }
+}

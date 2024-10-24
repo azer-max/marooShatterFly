@@ -1,10 +1,7 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "~/*": ["app/*"],
-      "assets/*": ["public/assets/*"]
-    }
+    "baseUrl": "src",
+    "module": "commonjs"
   },
-  "include": ["app", ".storybook/story-container.jsx"]
+  "include": ["src", ".storybook/StoryContainer.js"]
 }
