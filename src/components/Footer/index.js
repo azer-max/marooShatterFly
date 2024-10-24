@@ -1,9 +1,24 @@
 import './index.css';
+import { useRef, useState, memo } from 'react';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import icon from "assets/shutter.jpg";
+import { blurOnMouseUp } from 'utils/focus';
 import { navLinks, socialLinks  } from "components/Navbar/navData";
 import { NavLink, Link as RouterLink } from 'react-router-dom';
+import { useWindowSize, useAppContext } from 'hooks';
 const Footer = () => {
+  const { menuOpen, dispatch } = useAppContext();
+
+  const [hashKey, setHashKey] = useState();
+
+  const handleNavClick = () => {
+    setHashKey(Math.random().toString(32).substr(2, 8));
+  };
+
+  const handleMobileNavClick = () => {
+    handleNavClick();
+    if (menuOpen) dispatch({ type: 'toggleMenu' });
+  };
 
   return (
     <footer className="footer">
@@ -86,8 +101,10 @@ const Footer = () => {
                 {navLinks.map(({ label, pathname, hash }) => (
                     <li key={label}>
                       <NavLink
-                        to={{ pathname, hash }}
-                        // Ensure this function is defined
+                        to={{ pathname, hash, state: hashKey  }}
+                        key={label}
+                        onClick={handleMobileNavClick}
+                        onMouseUp={blurOnMouseUp}
                       >
                         {label}
                       </NavLink>

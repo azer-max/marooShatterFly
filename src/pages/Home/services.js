@@ -20,17 +20,17 @@ const Service = ({ visible, id, sectionRef }) => {
   const titleId = `${id}-title`;
   const { theme } = useTheme();
   
-  useEffect(() => {
-    // Dynamically import animateplus.js to handle animations
-    import("https://cdn.jsdelivr.net/npm/animateplus@2/animateplus.js").then(({ default: animate }) => {
-      animate({
-        elements: `.serviceBlock`, // Use the standard class name
-        duration: 2000,
-        delay: (index) => index * 100,
-        transform: ["scale(0)", "scale(1)"],
-      });
-    });
-  }, []); // Run once when the component mounts
+  // useEffect(() => {
+  //   // Dynamically import animateplus.js to handle animations
+  //   import("https://cdn.jsdelivr.net/npm/animateplus@2/animateplus.js").then(({ default: animate }) => {
+  //     animate({
+  //       elements: `.serviceBlock`, // Use the standard class name
+  //       duration: 2000,
+  //       delay: (index) => index * 100,
+  //       transform: ["scale(0)", "scale(1)"],
+  //     });
+  //   });
+  // }, []); // Run once when the component mounts
 
   return (
     <Section
