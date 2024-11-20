@@ -145,11 +145,11 @@ const CardComponent = () => {
           <div className="card-component-card-space">
             <div className="card-component-card">
               <div className="card-component-face front">
-                <h1>Mission Statement</h1>
+                <h1>Our Mission</h1>
               </div>
               <div className="card-component-face back">
                 <p>
-                to deliver outstanding visual content that captures the essence of corporate events, enhancing our clients' brand narratives with creativity, professionalism, and exceptional service.
+               To deliver outstanding visual content that captures the essence of corporate events, enhancing our clients' brand narratives with creativity, professionalism, and exceptional service.
                 </p>
               </div>
             </div>
@@ -157,7 +157,7 @@ const CardComponent = () => {
           <div className="card-component-card-space">
             <div className="card-component-card">
               <div className="card-component-face front">
-                <h1>Vision Statement</h1>
+                <h1>Our Vision</h1>
               </div>
               <div className="card-component-face back">
                 <p>

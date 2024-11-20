@@ -369,6 +369,7 @@ const Device = ({
 
   useEffect(() => {
     const applyScreenVideo = async (video, node) => {
+
       await video.play(); // Play the video immediately
       const videoTexture = new VideoTexture(video);
       videoTexture.colorSpace = sRGBEncoding;
@@ -378,7 +379,8 @@ const Device = ({
       await renderer.current.initTexture(videoTexture);
 
       node.material.color = new Color(0xffffff);
-      node.material.transparent = true;
+      node.material.transparent = false;
+
       node.material.map = videoTexture;
     };
 
@@ -392,6 +394,7 @@ const Device = ({
       video.crossOrigin = 'anonymous';
       video.loop = true; // Ensure video keeps looping
       video.muted = true; // Mute video to bypass autoplay restrictions
+      video.setAttribute('playsinline', 'playsinline');
       await new Promise((resolve) => (video.oncanplaythrough = resolve));
 
       const gltf = await modelLoader.loadAsync(model.url);

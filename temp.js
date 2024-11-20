@@ -1,58 +1,72 @@
-import { useEffect, useCallback, useRef, useState } from 'react';
-import classNames from 'classnames';
+import { animate, useReducedMotion, useSpring } from 'framer-motion';
+import { useInViewport } from 'hooks';
 import {
-  sRGBEncoding,
-  LinearFilter,
-  Color,
-  TextureLoader,
-  Vector3,
-  Group,
-  AmbientLight,
-  DirectionalLight,
-  WebGLRenderer,
-  PerspectiveCamera,
-  Scene,
-  WebGLRenderTarget,
-  PlaneBufferGeometry,
-  MeshBasicMaterial,
-  Mesh,
-  OrthographicCamera,
-  MeshDepthMaterial,
-  ShaderMaterial,
-} from 'three';
-import { HorizontalBlurShader } from 'three/examples/jsm/shaders/HorizontalBlurShader.js';
-import { VerticalBlurShader } from 'three/examples/jsm/shaders/VerticalBlurShader.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { delay, chain, spring, value } from 'popmotion';
-import { useInViewport, usePrefersReducedMotion } from 'hooks';
-import { cleanScene, cleanRenderer, removeLights } from 'utils/three';
-import './index.css';
 
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import {
+  AmbientLight,
+  Color,
+  DirectionalLight,
+  Group,
+  MathUtils,
+  Mesh,
+  MeshBasicMaterial,
+  MeshDepthMaterial,
+  OrthographicCamera,
+  PerspectiveCamera,
+  PlaneGeometry,
+  sRGBEncoding,
+  VideoTexture, 
+  Scene,
+  ShaderMaterial,
+  Vector3,
+  WebGLRenderTarget,
+  WebGLRenderer,
+} from 'three';
+import { HorizontalBlurShader, VerticalBlurShader } from 'three-stdlib';
+import { classes, cssProps, numToMs } from 'utils/style';
+import {
+  cleanRenderer,
+  cleanScene,
+  modelLoader,
+  removeLights,
+} from 'utils/three';
+import { ModelAnimationType } from './device-models';
+import { throttle } from 'utils/throttle';
+import styles from './model.module.css';
 const MeshType = {
   Frame: 'Frame',
   Logo: 'Logo',
   Screen: 'Screen',
 };
 
-const Model = ({
+const rotationSpringConfig = {
+  stiffness: 40,
+  damping: 20,
+  mass: 1.4,
+  restSpeed: 0.001,
+};
+
+export const Model = ({
   models,
   show = true,
   showDelay = 0,
   cameraPosition = { x: 0, y: 0, z: 8 },
-  enableControls,
   style,
   className,
+  onLoad,
   alt,
-  videoSrc,
   ...rest
 }) => {
-  const [modelData, setModelData] = useState();
   const [loaded, setLoaded] = useState(false);
   const container = useRef();
   const canvas = useRef();
   const camera = useRef();
-  const textureLoader = useRef();
-  const modelLoader = useRef();
   const modelGroup = useRef();
   const scene = useRef();
   const renderer = useRef();
@@ -67,9 +81,10 @@ const Model = ({
   const lights = useRef();
   const blurPlane = useRef();
   const fillPlane = useRef();
-  const videoTexture = useRef();
-  const isInViewport = useInViewport(container, false, { threshold: 0.4 });
-  const reduceMotion = usePrefersReducedMotion();
+  const isInViewport = useInViewport(container, false, { threshold: 0.2 });
+  const reduceMotion = useReducedMotion();
+  const rotationX = useSpring(0, rotationSpringConfig);
+  const rotationY = useSpring(0, rotationSpringConfig);
 
   useEffect(() => {
     const { clientWidth, clientHeight } = container.current;
@@ -79,20 +94,19 @@ const Model = ({
       alpha: true,
       antialias: false,
       powerPreference: 'high-performance',
+      failIfMajorPerformanceCaveat: true,
     });
 
     renderer.current.setPixelRatio(2);
     renderer.current.setSize(clientWidth, clientHeight);
-    renderer.current.outputEncoding = sRGBEncoding;
-    renderer.current.physicallyCorrectLights = true;
+    renderer.current.outputColorSpace = sRGBEncoding;
 
     camera.current = new PerspectiveCamera(36, clientWidth / clientHeight, 0.1, 100);
     camera.current.position.set(cameraPosition.x, cameraPosition.y, cameraPosition.z);
     scene.current = new Scene();
 
-    textureLoader.current = new TextureLoader();
-    modelLoader.current = new GLTFLoader();
     modelGroup.current = new Group();
+    scene.current.add(modelGroup.current);
 
     // Lighting
     const ambientLight = new AmbientLight(0xffffff, 1.2);
@@ -100,10 +114,11 @@ const Model = ({
     const fillLight = new DirectionalLight(0xffffff, 0.8);
 
     fillLight.position.set(-6, 2, 2);
-    keyLight.position.set(0.5, 0, 0.866);
+    keyLight.position.set(0, 0, -0.8);
     lights.current = [ambientLight, keyLight, fillLight];
     lights.current.forEach(light => scene.current.add(light));
 
+    // The shadow container, if you need to move the plane just move this
     shadowGroup.current = new Group();
     scene.current.add(shadowGroup.current);
     shadowGroup.current.position.set(0, 0, -0.8);
@@ -116,13 +131,17 @@ const Model = ({
     const shadowOpacity = 0.8;
     const shadowDarkness = 3;
 
+    // The render target that will show the shadows in the plane texture
     renderTarget.current = new WebGLRenderTarget(renderTargetSize, renderTargetSize);
     renderTarget.current.texture.generateMipmaps = false;
 
+    // The render target that we will use to blur the first render target
     renderTargetBlur.current = new WebGLRenderTarget(renderTargetSize, renderTargetSize);
     renderTargetBlur.current.texture.generateMipmaps = false;
 
-    const planeGeometry = new PlaneBufferGeometry(planeWidth, planeHeight).rotateX(Math.PI / 2);
+    // Make a plane and make it face up
+    const planeGeometry = new PlaneGeometry(planeWidth, planeHeight).rotateX(Math.PI / 2);
+
     const planeMaterial = new MeshBasicMaterial({
       map: renderTarget.current.texture,
       opacity: shadowOpacity,
@@ -130,13 +149,16 @@ const Model = ({
     });
 
     plane.current = new Mesh(planeGeometry, planeMaterial);
+    // The y from the texture is flipped!
     plane.current.scale.y = -1;
     shadowGroup.current.add(plane.current);
 
+    // The plane onto which to blur the texture
     blurPlane.current = new Mesh(planeGeometry);
     blurPlane.current.visible = false;
     shadowGroup.current.add(blurPlane.current);
 
+    // The plane with the color of the ground
     const fillMaterial = new MeshBasicMaterial({
       color: 0xffffff,
       opacity: 0,
@@ -148,6 +170,7 @@ const Model = ({
     fillPlane.current.position.y -= 0.00001;
     shadowGroup.current.add(fillPlane.current);
 
+    // The camera to render the depth material from
     shadowCamera.current = new OrthographicCamera(
       -planeWidth / 2,
       planeWidth / 2,
@@ -156,9 +179,11 @@ const Model = ({
       0,
       cameraHeight
     );
+    // Get the camera to look up
     shadowCamera.current.rotation.x = Math.PI / 2;
     shadowGroup.current.add(shadowCamera.current);
 
+    // Like MeshDepthMaterial, but goes from black to transparent
     depthMaterial.current = new MeshDepthMaterial();
     depthMaterial.current.userData.darkness = { value: shadowDarkness };
     depthMaterial.current.onBeforeCompile = shader => {
@@ -180,68 +205,35 @@ const Model = ({
     verticalBlurMaterial.current = new ShaderMaterial(VerticalBlurShader);
     verticalBlurMaterial.current.depthTest = false;
 
-    const initializeVideoTexture = () => {
-      const video = document.createElement('video');
-      video.src = videoSrc;
-      video.load();
-      video.loop = true;
-      video.muted = true; // Mute the video for autoplay to work
-      video.play();
-      videoTexture.current = new THREE.VideoTexture(video);
-      videoTexture.current.minFilter = LinearFilter;
-      videoTexture.current.magFilter = LinearFilter;
-      videoTexture.current.format = THREE.RGBFormat;
-      return videoTexture.current;
-    };
-
-    const applyVideoTexture = (node) => {
-      if (node.name === MeshType.Screen && videoTexture.current) {
-        node.material.map = videoTexture.current;
-        node.material.needsUpdate = true; // Make sure the material is updated
-      }
-    };
-
-    const modelConfigPromises = models.map(async (model) => {
-      const { position, url } = model;
-
-      const gltf = await modelLoader.current.loadAsync(url);
-      gltf.scene.traverse((node) => {
-        if (node.material) {
-          node.material.color = new Color(0x1f2025);
-          node.material.color.convertSRGBToLinear();
-        }
-        applyVideoTexture(node); // Apply video texture to the screen node
-      });
-
-      modelGroup.current.add(gltf.scene);
-      return { position };
-    });
-
-    setModelData(modelConfigPromises);
-
-    // Initialize the video texture for the screen
-    initializeVideoTexture();
+    const unsubscribeX = rotationX.on('change', renderFrame);
+    const unsubscribeY = rotationY.on('change', renderFrame);
 
     return () => {
+      renderTarget.current.dispose();
+      renderTargetBlur.current.dispose();
       removeLights(lights.current);
       cleanScene(scene.current);
       cleanRenderer(renderer.current);
+      unsubscribeX();
+      unsubscribeY();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const blurShadow = useCallback((amount) => {
+  const blurShadow = useCallback(amount => {
     blurPlane.current.visible = true;
 
+    // Blur horizontally and draw in the renderTargetBlur
     blurPlane.current.material = horizontalBlurMaterial.current;
-    horizontalBlurMaterial.current.uniforms.tDiffuse.value = renderTarget.current.texture;
+    blurPlane.current.material.uniforms.tDiffuse.value = renderTarget.current.texture;
     horizontalBlurMaterial.current.uniforms.h.value = amount * (1 / 256);
 
     renderer.current.setRenderTarget(renderTargetBlur.current);
     renderer.current.render(blurPlane.current, shadowCamera.current);
 
+    // Blur vertically and draw in the main renderTarget
     blurPlane.current.material = verticalBlurMaterial.current;
-    verticalBlurMaterial.current.uniforms.tDiffuse.value = renderTargetBlur.current.texture;
+    blurPlane.current.material.uniforms.tDiffuse.value = renderTargetBlur.current.texture;
     verticalBlurMaterial.current.uniforms.v.value = amount * (1 / 256);
 
     renderer.current.setRenderTarget(renderTarget.current);
@@ -250,53 +242,297 @@ const Model = ({
     blurPlane.current.visible = false;
   }, []);
 
+  // Handle render passes for a single frame
   const renderFrame = useCallback(() => {
     const blurAmount = 5;
 
+    // Remove the background
     const initialBackground = scene.current.background;
     scene.current.background = null;
 
-    if (renderTarget.current) {
-      renderer.current.setRenderTarget(renderTarget.current);
-      renderer.current.render(scene.current, camera.current);
-      blurShadow(blurAmount);
-    }
+    // Force the depthMaterial to everything
+    // cameraHelper.visible = false;
+    scene.current.overrideMaterial = depthMaterial.current;
 
+    // Render to the render target to get the depths
+    renderer.current.setRenderTarget(renderTarget.current);
+    renderer.current.render(scene.current, shadowCamera.current);
+
+    // And reset the override material
+    scene.current.overrideMaterial = null;
+
+    blurShadow(blurAmount);
+
+    // A second pass to reduce the artifacts
+    // (0.4 is the minimum blur amout so that the artifacts are gone)
+    blurShadow(blurAmount * 0.4);
+
+    // Reset and render the normal scene
+    renderer.current.setRenderTarget(null);
     scene.current.background = initialBackground;
 
-    renderer.current.setRenderTarget(null);
+    modelGroup.current.rotation.x = rotationX.get();
+    modelGroup.current.rotation.y = rotationY.get();
+
     renderer.current.render(scene.current, camera.current);
-    requestAnimationFrame(renderFrame);
-  }, [blurShadow]);
+  }, [blurShadow, rotationX, rotationY]);
 
+  // Handle mouse move animation
   useEffect(() => {
-    if (isInViewport && loaded) {
+    const onMouseMove = throttle(event => {
+      const { innerWidth, innerHeight } = window;
+
+      const position = {
+        x: (event.clientX - innerWidth / 2) / innerWidth,
+        y: (event.clientY - innerHeight / 2) / innerHeight,
+      };
+
+      rotationY.set(position.x / 2);
+      rotationX.set(position.y / 2);
+    }, 100);
+
+    if (isInViewport && !reduceMotion) {
+      window.addEventListener('mousemove', onMouseMove);
+    }
+
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+    };
+  }, [isInViewport, reduceMotion, rotationX, rotationY]);
+
+  // Handle window resize
+  useEffect(() => {
+    const handleResize = () => {
+      if (!container.current) return;
+
+      const { clientWidth, clientHeight } = container.current;
+
+      renderer.current.setSize(clientWidth, clientHeight);
+      camera.current.aspect = clientWidth / clientHeight;
+      camera.current.updateProjectionMatrix();
+
       renderFrame();
-    }
-  }, [isInViewport, renderFrame, loaded]);
+    };
 
-  useEffect(() => {
-    if (modelData && modelData.length > 0) {
-      const delayConfig = reduceMotion ? 0 : showDelay;
+    window.addEventListener('resize', handleResize);
+    handleResize();
 
-      Promise.all(modelData).then(() => {
-        setLoaded(true);
-        setTimeout(() => {
-          modelGroup.current.visible = true;
-        }, delayConfig);
-      });
-    }
-  }, [modelData, reduceMotion, showDelay]);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [renderFrame]);
 
   return (
     <div
-      className={classNames('model', { 'model--loaded': loaded }, className)}
-      style={{ ...style }}
+      className={classes(styles.model, className)}
+      data-loaded={loaded}
+      style={cssProps({ delay: numToMs(showDelay) }, style)}
       ref={container}
+      role="img"
+      aria-label={alt}
+      {...rest}
     >
-      <canvas ref={canvas} />
+      <canvas className={styles.canvas} ref={canvas} />
+      {models.map((model, index) => (
+        <Device
+          key={JSON.stringify(model.position)}
+          renderer={renderer}
+          modelGroup={modelGroup}
+          show={show}
+          showDelay={showDelay}
+          renderFrame={renderFrame}
+          index={index}
+          setLoaded={setLoaded}
+          onLoad={onLoad}
+          model={model}
+        />
+      ))}
     </div>
   );
 };
+
+const Device = ({
+  renderer,
+  model,
+  modelGroup,
+  renderFrame,
+  index,
+  showDelay,
+  setLoaded,
+  onLoad,
+  show,
+}) => {
+  const [loadDevice, setLoadDevice] = useState();
+  const [hasAnimated, setHasAnimated] = useState(false); // Track animation status
+  const reduceMotion = useReducedMotion();
+  const placeholderScreen = useRef(null);
+
+  useEffect(() => {
+    const applyScreenVideo = async (video, node) => {
+      await video.play(); // Play the video immediately
+      const videoTexture = new VideoTexture(video);
+      videoTexture.colorSpace = sRGBEncoding;
+      videoTexture.flipY = false;
+      videoTexture.anisotropy = renderer.current.capabilities.getMaxAnisotropy();
+      videoTexture.generateMipmaps = false;
+      await renderer.current.initTexture(videoTexture);
+
+      node.material.color = new Color(0xffffff);
+      node.material.transparent = true;
+      node.material.map = videoTexture;
+    };
+
+    const load = async () => {
+      const { position, videoURL } = model;
+      let loadFullResVideo = null;
+      let playAnimation;
+
+      const video = document.createElement('video');
+      video.src = videoURL;
+      video.crossOrigin = 'anonymous';
+      video.loop = true; // Ensure video keeps looping
+      video.muted = true; // Mute video to bypass autoplay restrictions
+     video.controls = true;
+      await new Promise((resolve) => (video.oncanplaythrough = resolve));
+
+      const gltf = await modelLoader.loadAsync(model.url);
+      modelGroup.current.add(gltf.scene);
+
+      await traverseModel(gltf.scene, video); // Traverse the model to set up videos
+
+      const targetPosition = new Vector3(position.x, position.y, position.z);
+
+      if (reduceMotion) {
+        gltf.scene.position.set(...targetPosition.toArray());
+      }
+
+      if (model.animation === ModelAnimationType.SpringUp) {
+        playAnimation = () => {
+          if (hasAnimated) return; // Check if animation already played
+
+          const startPosition = new Vector3(targetPosition.x, targetPosition.y - 1, targetPosition.z);
+          gltf.scene.position.set(...startPosition.toArray());
+
+          animate(startPosition.y, targetPosition.y, {
+            type: 'spring',
+            delay: (300 * index + showDelay) / 1000,
+            stiffness: 100,
+            damping: 15,
+            mass: 1,
+            restSpeed: 0.0001,
+            restDelta: 0.0001,
+            onUpdate: (value) => {
+              gltf.scene.position.y = value;
+              renderFrame();
+            },
+           
+             // Mark as animated once completed
+          });
+
+           // onComplete: () => setHasAnimated(true), // Mark as animated once completed
+          
+        };
+      }
+
+      if (model.animation === ModelAnimationType.LaptopOpen) {
+        playAnimation = () => {
+          if (hasAnimated) return; // Check if animation already played
+
+          const frameNode = gltf.scene.children.find((node) => node.name === MeshType.Frame);
+          const startRotation = new Vector3(MathUtils.degToRad(90), 0, 0);
+          const endRotation = new Vector3(0, 0, 0);
+
+          gltf.scene.position.set(...targetPosition.toArray());
+          frameNode.rotation.set(...startRotation.toArray());
+
+          animate(startRotation.x, endRotation.x, {
+            type: 'spring',
+            delay: (300 * index + showDelay + 300) / 1000,
+            stiffness: 100,
+            damping: 15,
+            restSpeed: 0.0001,
+            restDelta: 0.0001,
+            onUpdate: (value) => {
+              frameNode.rotation.x = value;
+              renderFrame();
+            },
+            // onComplete: () => setHasAnimated(true), // Mark as animated once completed
+          });
+          setHasAnimated(true);
+        };
+      }
+
+      return { loadFullResVideo, playAnimation };
+    };
+
+    const traverseModel = async (scene, video) => {
+      scene.traverse(async (node) => {
+        if (node.material) {
+          node.material.color = new Color(0x1f2025);
+        }
+
+        if (node.name === 'Screen') {
+          placeholderScreen.current = node.clone();
+          placeholderScreen.current.material = node.material.clone();
+          node.parent.add(placeholderScreen.current);
+          placeholderScreen.current.material.opacity = 1;
+          placeholderScreen.current.position.z += 0.001;
+
+          await applyScreenVideo(video, placeholderScreen.current);
+
+          // loadFullResVideo = async () => {
+          //   await applyScreenVideo(video, node);
+          //   animate(1, 0, {
+          //     onUpdate: (value) => {
+          //       placeholderScreen.current.material.opacity = value;
+          //       renderFrame();
+          //     },
+          //   });
+          // };
+        }
+      });
+    };
+
+    setLoadDevice({ start: load });
+  }, [model, index, showDelay, renderFrame, renderer, modelGroup, reduceMotion]);
+
+  useEffect(() => {
+    if (!loadDevice || !show) return;
+
+    let animation;
+
+    const onModelLoad = async () => {
+      const { loadFullResVideo, playAnimation } = await loadDevice.start();
+
+      setLoaded(true);
+      onLoad?.();
+
+      if (!reduceMotion && playAnimation && !hasAnimated) {
+        animation = playAnimation();
+      }
+
+      if (loadFullResVideo) {
+        await loadFullResVideo();
+        // video.play(); // Ensure video is always playing
+      }
+
+      if (reduceMotion) {
+        renderFrame();
+      }
+    };
+
+    startTransition(() => {
+      onModelLoad();
+    });
+
+    return () => {
+      animation?.stop(); // Stop animation when component is unmounted
+    };
+  }, [loadDevice, show, reduceMotion, onLoad, renderFrame, hasAnimated]);
+
+  return null; // Render nothing for this component as it manages the loading of the model
+};
+
+
 
 export default Model;

@@ -58,7 +58,7 @@ function Header(props) {
       <RouterLink
         className="navbar__logo"
         to={{ pathname: '/', hash: '#intro', state: hashKey }}
-        aria-label="Chao Zhang, Developer"
+        aria-label="Shutterfly"
         onClick={handleMobileNavClick}
         onMouseUp={blurOnMouseUp}
       >

@@ -13,7 +13,7 @@ import Section from 'components/Section';
 import { useTheme } from 'components/ThemeProvider';
 import VisuallyHidden from 'components/VisuallyHidden';
 import './Intro.css';
-
+import backvideo from "assets/intro.mp4";
 const DisplacementSphere = lazy(() => import('pages/Home/DisplacementSphere'));
 
 function Intro({ id, sectionRef, disciplines, scrollIndicatorHidden, ...rest }) {
@@ -62,12 +62,22 @@ function Intro({ id, sectionRef, disciplines, scrollIndicatorHidden, ...rest }) 
         onEnter={reflow}
       >
         {status => (
-          <Fragment>
-            {!prerender && (
-              <Suspense fallback={null}>
-                <DisplacementSphere />
+        
+        <Fragment>
+<Suspense fallback={null}>
+                <div className="backgroundVideoContainer">
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="backgroundVideo"
+                  >
+                    <source src={backvideo} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
               </Suspense>
-            )}
             <header className="intro__text">
               <h1
                 className={classNames('intro__name', `intro__name--${status}`)}

@@ -13,7 +13,7 @@ import iphone11 from 'assets/iphone-11.glb';
 import macbookPro from 'assets/macbook-pro.glb';
 import './index.css';
 
-const disciplines = ['Editor', 'Creator', 'Production', 'Graphics'];
+const disciplines = ['Production','Editor', 'Creator',  'Graphics'];
 const videosref = require.context('assets/video_project/', false, /\.(mp4|webm)$/);
 const videoFiles = videosref.keys().map(videosref);
 const Home = () => {

@@ -108,7 +108,7 @@ export const ProjectSummary = ({
               <Suspense fallback={<Loader center className={styles.loader} />}>
                 <Model
                   alt={model.alt}
-                  cameraPosition={{ x: 0, y: 0, z: 8 }}
+                  cameraPosition={{ x: 0, y: 0, z: 10 }}
                   showDelay={700}
                   onLoad={handleModelLoad}
                   show={visible}

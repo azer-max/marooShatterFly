@@ -24,7 +24,7 @@
 }
 
 .tagText {
-  font-size: var(--fontSizeBodyS);
+  font-size: var(--fontSizeBodyXL);
   font-weight: var(--fontWeightMedium);
   color: var(--primary);
   opacity: 1;
@@ -51,7 +51,7 @@
   transition-timing-function: var(--bezierFastoutSlowin); /* Smooth transition */
   transition-duration: var(--durationM); /* Duration of the animation */
   transition-delay: 1.3s; /* Delay before the animation starts */
-
+  box-sizing: border-box;
   /* Optional media query for motion preferences */
   @media (--mediaUseMotion) {
     transition-property: opacity, transform; /* Include transform */
@@ -154,6 +154,11 @@
 .ourServiceSass .serviceBlock {
   /* background: #fff;
   border: 1px solid #eff7ff; */
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   border-radius: 5px;
   overflow: hidden;
   position: relative;

@@ -6,6 +6,31 @@
   flex-direction: column;
   outline: none;
 }
+/* Position the video container within the section */
+.backgroundVideoContainer {
+  position:  absolute; /* Sets the context for the absolute positioning of the video */
+  width: 100%; /* Allow it to take the full width of the parent container */
+  height: 100vh; /* Set to the full viewport height, or adjust as needed */
+  overflow: hidden; 
+  /* z-index: -1; */
+}
+
+.backgroundVideoContainer .backgroundVideo {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the video covers the entire area without gaps */
+  object-position: center; /* Centers the video content */
+  @media (--mediaMobile) {
+    left:0;
+  }
+  @media (--mediaTablet){
+     left:0;
+  }
+}
+
 
 .intro__text {
   max-width: 1024px;
@@ -46,9 +71,9 @@
 
 .intro__name {
   text-transform: uppercase;
-  font-size: calc((24 / 16) * 1rem);
-  letter-spacing: 0.3em;
-  color: var(--colorTextBody);
+  font-size: 3rem;
+  letter-spacing: 0.1em;
+  color: rgb(var(--rgbPrimary));
   margin-bottom: var(--space2XL);
   margin-top: 0;
   font-weight: var(--fontWeightMedium);
@@ -141,19 +166,19 @@
 .intro__title-row--hidden {
   opacity: 0;
 }
-
+/* importantfor color */
 @keyframes intro-text-reveal {
   0% {
-    color: rgb(var(--rgbText) / 0);
+    color: rgb(var(--rgbPrimary) / 0);
   }
   50% {
-    color: rgb(var(--rgbText) / 0);
+    color: rgb(var(--rgbPrimary) / 0);
   }
   60% {
-    color: var(--colorTextTitle);
+    color: rgb(var(--rgbPrimary));
   }
   100% {
-    color: var(--colorTextTitle);
+    color: rgb(var(--rgbPrimary));
   }
 }
 
@@ -185,7 +210,7 @@
   animation-delay: var(--delay);
   animation-fill-mode: forwards;
   animation-timing-function: var(--bezierFastoutSlowin);
-  color: rgb(var(--rgbText) / 0);
+  color: rgb(var(--rgbPrimary) / 0);
   transition: opacity 0.5s ease 0.4s;
 
   &::after {
@@ -226,7 +251,7 @@
 }
 
 .intro__title-word--entered {
-  color: var(--colorTextTitle);
+  color: rgb(var(--rgbPrimary));
 
   &::after {
     opacity: 1;
@@ -236,7 +261,7 @@
 }
 
 .intro__title-word--exiting {
-  color: var(--colorTextTitle);
+  color: rgb(var(--rgbPrimary));
   opacity: 0;
   position: absolute;
   top: 0;

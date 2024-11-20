@@ -101,7 +101,7 @@
 }
 
 .tagText {
-  font-size: var(--fontSizeBodyS);
+  font-size: var(--fontSizeBodyXL);
   font-weight: var(--fontWeightMedium);
   color: var(--primary);
   opacity: 0;

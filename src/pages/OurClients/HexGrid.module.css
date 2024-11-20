@@ -1,0 +1,133 @@
+.hex {
+    background: white;
+    width: 200px;
+    height: 200px;
+    display: inline-block;
+    border-radius: 50%;
+    border: 1px solid;
+    overflow: hidden;
+    position: relative;
+    margin-top: 10px;
+    z-index: 5;
+    --p1: 60%;
+    --p2: 48%;
+    --p3: 38%;
+    --c1: transparent var(--p1), #000 calc(var(--p1) + 1px) calc(var(--p1) + 4px), #3E8C94 calc(var(--p1) + 5px);
+    --c2: transparent var(--p2), #000 calc(var(--p2) + 1px) calc(var(--p2) + 4px), #3E8C94 calc(var(--p2) + 5px);
+    --c3: transparent var(--p3), #000 calc(var(--p3) + 1px) calc(var(--p3) + 4px), #3E8C94 calc(var(--p3) + 5px);
+  }
+  
+  .hex::before,
+  .hex::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    height: 200%;
+    width: 100%;
+    transition: 0.5s all linear;
+    background: 
+      linear-gradient(-126deg, var(--c1)) bottom left/var(--e1, 40%) var(--e2, 20%) no-repeat,
+      linear-gradient(-162deg, var(--c1)) bottom / 100% var(--e3, 60%) no-repeat, 
+      linear-gradient(162deg, var(--c1)),
+      linear-gradient(126deg, var(--c2)),      
+      linear-gradient(90deg, var(--c3)),      
+      linear-gradient(54deg, var(--c2)),
+      linear-gradient(18deg, var(--c1)); /* Adjusting for consistency */
+  }
+  
+  .hex::after {
+    transform: rotate(180deg);
+    transform-origin: left;
+  }
+  
+  .hex:hover::before,
+  .hex:hover::after {
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: 50%;
+  }
+  
+  .imageContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .image {
+    width: 100px; /* Base size */
+    height: auto; /* Maintain aspect ratio */
+    object-fit: cover; /* Fills the hexagon */
+    z-index: -1;
+  }
+   .container {
+    display: flex;
+    flex-wrap: wrap;
+    @media (min-width: 720px) {
+        width: 80%;
+        margin: auto;
+      }
+    justify-content: space-between;
+    & {
+        visibility: visible; 
+      }
+}
+  /* Animated Hexagons */
+  .animatedHex {
+    animation: fail 3s forwards; 
+    opacity: 0;
+  }
+
+  
+  @keyframes fail {
+    0% {
+      transform: translateY(-150px);
+      opacity: 1;
+    }
+    25% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(-30px);
+      opacity: 1;
+    }
+    75% {
+      transform: translateY(5px);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .hex {
+      width: 150px;
+      height: 150px;
+    }
+  
+    .image {
+      width: 75px; /* Scale image */
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .hex {
+      width: 100px;
+      height: 100px;
+    }
+  
+    .image {
+      width: 50px; /* Scale image */
+    }
+  }
+  

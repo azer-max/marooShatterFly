@@ -97,9 +97,10 @@
   &::after {
     content: '';
     position: absolute;
+    margin-right: 32px;
     inset-inline-start: var(--spaceS);
     inset-inline-end: var(--spaceS);
-    block-size: 4px;
+    block-size: 5px;
     background: rgb(var(--rgbAccent));
     transform: scaleY(0) translateZ(0);
     transform-origin: bottom;
