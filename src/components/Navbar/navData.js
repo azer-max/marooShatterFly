@@ -54,5 +54,9 @@ export const socialLinks = [
     url: "https://www.linkedin.com/login/ar",
     icon: 'linkedin',
   },
+  {
+    label: 'behance',
+    url: "https://www.behance.net/shutterfly-eg",
+    icon: 'behance',
   },
 ];
