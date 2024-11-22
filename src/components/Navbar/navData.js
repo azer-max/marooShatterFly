@@ -50,8 +50,9 @@ export const socialLinks = [
     icon: 'gmail',
   },
   {
-    label: 'linktree',
-    url: "https://linktr.ee/amged.maged.nasry?utm_source=qr_code",
-    icon: 'linktree',
+    label: 'linkedin',
+    url: "https://www.linkedin.com/login/ar",
+    icon: 'linkedin',
+  },
   },
 ];

@@ -17,7 +17,7 @@ import { ReactComponent as facebook } from 'assets/icons/facebook.svg';
 import { ReactComponent as instgram } from 'assets/icons/instgram.svg';
 import { ReactComponent as whatsapp } from 'assets/icons/whatsapp.svg';
 import { ReactComponent as Linkedin } from 'assets/icons/linkedin.svg';
-import { ReactComponent as linktree } from 'assets/icons/linktree.svg';
+import { ReactComponent as behance } from 'assets/icons/behance.svg';
 import './index.css';
 
 export const icons = {
@@ -39,7 +39,8 @@ export const icons = {
   instagram: instgram,
   whatsapp: whatsapp,
   gmail1: gmail,
-linktree:linktree
+ linkedin:Linkedin,
+ behance:behance
 };
 
 const Icon = ({ icon, style, className, ...rest }) => {
