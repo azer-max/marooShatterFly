@@ -1,0 +1,75 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.primary__nav__holder {
+  flex: 0 0 40%;
+  position: relative;
+  z-index: 2; /* Ensure the primary slider is above */
+}
+
+.secondary_nav_holder {
+  flex: 0 0 60%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1; /* Ensure the secondary slider is behind */
+}
+
+.slick-slide {
+  margin: 0 10px;
+}
+
+.slick-list {
+  margin: 0 -10px;
+}
+
+.box1 {
+  min-height: 230px;
+  background: #302387;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.box2 {
+  min-height: 230px;
+  background: #21aa93;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slider-progress {
+  width: 100%;
+  position: absolute;
+  bottom: -7px;
+}
+
+.slider-progress .progress {
+  width: 0%;
+  height: 5px;
+  background: #a7d129;
+  border-radius: 0;
+}
+
+.slick-next {
+  right: 10px;
+}
+
+.slick-prev {
+  left: 10px;
+  z-index: 3;
+}

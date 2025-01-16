@@ -1,43 +1,50 @@
-[
-    {
-      "title": "Vodafone event", 
-      "description": "description",
-      "type": "laptop",
-      "alt": "Smart Sparrow lesson builder",
-      "video": "/01.mp4"
-    },
-    {
-      "title": "Art and Talent zone ",
-      "description": "description.",
-      "type": "phone",
-      "alt": "App login screen",
-      "video": "/02.mp4"
-    },
-    {
-      "title": "Teb Squared Event",
-      "description": "description",
-      "type": "phone",
-      "alt": "Annotating a biomedical image in the Slice app",
-      "video": "/03.mp4"
-    },
-    {
-      "title": "Sustainable Urban Development",
-      "description": "description",
-      "type": "laptop",
-      "alt": "Urban development planning",
-      "video": "app/assets/video project/04.mp4"
-    },    {
-      "title": "Sustainable Urban Development",
-      "description": "description",
-      "type": "laptop",
-      "alt": "Urban development planning",
-      "video": "app/assets/video project/05.mp4"
-    },    {
-      "title": "Sustainable Urban Development",
-      "description": "description",
-      "type": "phone",
-      "alt": "Urban development planning",
-      "video": "app/assets/video project/06.mp4"
-    }
+{
+  "PROMOTIONAL AND EVENT COVERAGE": [
+    "https://youtu.be/Fliy8Z_vhiI",
+    "https://youtu.be/Q6fcxgpXyCg",
+    "https://youtu.be/JoHW-Jj8hWM",
+    "https://youtu.be/xRBwfH8xzKs",
+    "https://youtu.be/QU_hAsvlqsk",
+    "https://youtu.be/spOl90VjFCE",
+    "https://youtube.com/shorts/ffLbWZYDpTY?feature=share",
+    "https://youtu.be/ffVjVgxN63I",
+    "https://youtube.com/shorts/JmjZZ_PhVpc",
+    "https://youtu.be/Ttc1SIE_NIk",
+    "https://youtu.be/_deDB_GDPrY",
+    "https://youtu.be/GAQyp_HaiuI",
+    "https://youtu.be/Rydj17B_IKU",
+    "https://youtu.be/PpQ38P-dPtQ",
+    "https://youtu.be/Kp6X3G5gryU",
+    "https://youtu.be/vuqLaPW2HrQ",
+    "https://youtube.com/shorts/y0q0u4yoefQ"
+  ],
+  "OFFICE LOCATION TOUR / ARCHITECTURE": [
+    "https://youtube.com/shorts/uP85daHuKWA?feature=share",
+    "https://youtu.be/cDZ-uyI0720",
+    "https://youtu.be/0DtL_j4Ccfo"
+  ],
+  "CORPORATE EVENTS": [
+    "https://youtube.com/shorts/7grrxtykyPA?feature=share",
+    "https://youtu.be/-5GpzheCOjE",
+    "https://youtu.be/Ttc1SIE_NIk"
+  ],
+  "SPORTS": [
+    "https://youtube.com/shorts/7grrxtykyPA?feature=share"
+  ],
+  "WEDDINGS": [
+    "https://youtu.be/uETHxH9dBaA"
+  ],
+  "RAMADAN": [
+    "https://youtu.be/FBzqR74L718",
+    "https://youtube.com/shorts/JmjZZ_PhVpc?feature=share"
+  ],
+  "INDUSTRIAL MANUFACTURING / REAL ESTATE": [
+    "https://youtu.be/Ttc1SIE_NIk",
+    "https://youtu.be/_deDB_GDPrY",
+    "https://youtu.be/GAQyp_HaiuI",
+    "https://youtu.be/Rydj17B_IKU",
+    "https://youtu.be/PpQ38P-dPtQ",
+    "https://youtu.be/Kp6X3G5gryU",
+    "https://youtu.be/vuqLaPW2HrQ"
   ]
-  
+}

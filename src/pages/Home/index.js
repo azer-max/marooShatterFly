@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet';
 import Intro from 'pages/Home/Intro';
-import { ProjectSummary } from 'pages/Home/project-summary';
+import { Videography} from 'pages/Home/video-graphy';
 import Service from 'pages/Home/services';
 import Profile from 'pages/Home/Profile';
 import Footer from 'components/Footer';
@@ -25,7 +25,7 @@ const Home = () => {
 
   const intro = useRef();
   const services = useRef();
-  const projectRefs = [useRef(), useRef(), useRef()];
+  const videography = useRef();
   const about = useRef();
   const clients = useRef();
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -33,7 +33,7 @@ const Home = () => {
   useEffect(() => {
     const revealSections = [
       intro,
-      ...projectRefs,
+      videography,
       about,
       services,
       clients
@@ -86,7 +86,7 @@ const Home = () => {
     const handleHashchange = (hash, scroll) => {
       clearTimeout(scrollTimeout);
       const hashSections = [intro,
-        ...projectRefs,
+        videography,
         about,
         services,
         clients];
@@ -169,42 +169,11 @@ const Home = () => {
         sectionRef={clients}
         visible={visibleSections.includes(clients.current)}
       />
-      {/* <ProjectSummary
-          key={0}
-          id={`project-1`}
-          sectionRef={projectRefs[1]}
-          visible={visibleSections.includes(projectRefs[1].current)}
-          alternate
-          index="1"
-          title="Project  "
-          description="Project"
-          buttonText=""
-          buttonLink=""
-          model={{
-            type: "phone",
-            alt: "Smart Sparrow lesson builder",
-            video: testvideo,
-          }}
-        /> */}
-      {videos?.length > 0 && videos.slice(0, 3).map((video, index) => (
-        <ProjectSummary
-          key={index}
-          id={`project-${index + 1}`}
-          sectionRef={projectRefs[index]}
-          visible={visibleSections.includes(projectRefs[index]?.current)}
-          alternate={video.type === 'phone'}
-          index={index + 1}
-          title={video.title}
-          description={video.description}
-          buttonText=""
-          buttonLink=""
-          model={{
-            type: video.type,
-            alt: video.alt,
-            video: videoFiles[index],
-          }}
-        />
-      ))}
+      <Videography
+        id="trending-games"
+        sectionRef={videography} // Pass a ref if needed
+        visible={visibleSections.includes(videography.current)}
+      />
       <Profile
         sectionRef={about}
         visible={visibleSections.includes(about.current)}
