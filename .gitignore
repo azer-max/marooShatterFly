@@ -60,3 +60,6 @@ typings/
 build/
 build-storybook/
 .serverless
+
+._*
+.DS_Store
